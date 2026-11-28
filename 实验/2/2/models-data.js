@@ -692,7 +692,8 @@ function pushCircle(radius, segments, color)
 
 function generateSolarSystem()
 {
-    var ORBIT_COLOR = vec4(0.55, 0.62, 0.72, 0.9);
+    // 轨道线：主题翻浅后原来的浅灰蓝在纸底上几乎看不见，压到中间调
+    var ORBIT_COLOR = vec4(0.30, 0.38, 0.50, 0.9);
 
     solarSegments = {};
     solarSegments.earthOrbitStart = points.length;
