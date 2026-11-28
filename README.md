@@ -28,7 +28,8 @@
 ├── index.html                  # 站点入口：三次实验的索引页
 ├── 设计线稿.html                # 主界面图纸
 ├── tools/
-│   └── shots-hw12.py           # 重出实验一 / 二的报告截图（Playwright）
+│   ├── shots-hw12.py           # 重出实验一 / 二的报告截图（Playwright）
+│   └── pack-hw3.py             # 打包实验三的提交 zip（源码 + 报告 + 截图）
 ├── ui-system/                  # 界面系统：规范、token、组件、检查脚本、字体
 │   ├── design.md               # 设计规范（token / 组件 / 交互 / 去 AI 味 / 代码规范 / 图纸层）
 │   ├── system.css              # 定稿皮肤（@import base.css + token 覆盖）
