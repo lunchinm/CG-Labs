@@ -1,0 +1,568 @@
+/* Lumina 3D 工作台样式（严格遵守 Lakeside Archive V2 / ui-system/design.md 与 system.css） */
+
+:root {
+  --lum-cjk-fallback: "LXGW WenKai", "Noto Serif SC", "Kaiti SC", "STKaiti", serif;
+  --ui-font-display: "Spectral", "Noto Serif SC", "Kaiti SC", serif;
+  --ui-font-body: "IBM Plex Sans", "LXGW WenKai", "Noto Serif SC", "Kaiti SC", serif;
+  --ui-font-label: "LXGW WenKai", "Noto Serif SC", "Kaiti SC", serif;
+  --ui-font-mono: "Iosevka", "LXGW WenKai", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  font-synthesis: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font-family: var(--ui-font-body);
+  font-size: 12px;
+}
+
+.lum-shell {
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr) 34px;
+  width: 100vw;
+  height: 100vh;
+}
+
+.lum-shell[data-immersive="true"] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.lum-shell[data-immersive="true"] .lum-topbar,
+.lum-shell[data-immersive="true"] .lum-ledge,
+.lum-shell[data-immersive="true"] .lum-sidebar {
+  display: none;
+}
+
+/* 顶栏（档案页眉：3px double 发丝线，旧金只做下划线与菱形标注） */
+.lum-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: var(--ui-bar);
+  border-bottom: 3px double var(--ui-line);
+  user-select: none;
+  z-index: 20;
+}
+
+.lum-preset-bank {
+  flex: 0 0 auto;
+}
+.lum-preset-bank button {
+  padding: 0 12px;
+  font-family: var(--ui-font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.lum-preset-bank button[data-active="true"] {
+  color: var(--ui-accent);
+  box-shadow: inset 0 -1px 0 var(--ui-accent);
+}
+
+.lum-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* 顶栏文字键（严格按 §5.3：无外框，只留下划线 + 左侧 4x4 菱形 LED） */
+.lum-top-key {
+  min-height: 28px;
+  padding: 0 4px;
+  gap: 6px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  border-radius: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+.lum-top-key:hover {
+  border-bottom-color: var(--ui-line-strong);
+}
+.lum-top-key[data-active="true"] {
+  border-bottom-color: var(--ui-accent);
+}
+.lum-top-key .ui-key__led {
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+}
+.lum-top-key .ui-key__label {
+  font-family: var(--ui-font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ui-muted);
+}
+.lum-top-key[data-active="true"] .ui-key__label {
+  color: var(--ui-ink);
+}
+
+.lum-dropdown {
+  position: relative;
+}
+.lum-menu {
+  max-height: 65vh;
+  overflow-y: auto;
+  position: absolute;
+  top: 32px;
+  right: 0;
+  min-width: 208px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line-strong);
+  padding: 4px 0;
+  z-index: 50;
+}
+.lum-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: var(--ui-font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lum-menu button:hover {
+  background: var(--ui-surface-2);
+  color: var(--ui-accent);
+  box-shadow: inset 2px 0 0 var(--ui-accent);
+}
+
+/* 三栏主体工作区（右栏严格 316px，符合 §3.4） */
+.lum-workspace {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 316px;
+  min-height: 0;
+  overflow: hidden;
+}
+.lum-shell[data-immersive="true"] .lum-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lum-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ui-surface);
+  overflow: hidden;
+}
+.lum-sidebar--left {
+  border-right: 1px solid var(--ui-line);
+}
+.lum-sidebar--right {
+  border-left: 1px solid var(--ui-line);
+}
+
+.lum-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ui-line);
+  background: var(--ui-bar);
+  flex-shrink: 0;
+}
+.lum-panel-title {
+  font-family: var(--ui-font-label);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ui-ink);
+}
+.lum-panel-count {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-cool);
+}
+
+/* 左侧场景图目录列表（按 §5.5 目录条目规范：无卡片、发丝线分隔、选中左侧 2px 旧金条） */
+.lum-tree {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+.lum-tree-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--ui-line);
+  transition: background 0.14s;
+}
+.lum-tree-item:hover {
+  background: var(--ui-surface-2);
+}
+.lum-tree-item[data-selected="true"] {
+  background: var(--ui-surface-2);
+  box-shadow: inset 2px 0 0 var(--ui-accent);
+}
+.lum-tree-name {
+  font-family: var(--ui-font-label);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lum-tree-item[data-selected="true"] .lum-tree-name {
+  color: var(--ui-accent);
+}
+.lum-tree-tag {
+  font-family: var(--ui-font-label);
+  font-size: 10px;
+  color: var(--ui-faint);
+  margin-top: 2px;
+}
+.lum-tree-vis {
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  background: transparent;
+  color: var(--ui-muted);
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  cursor: pointer;
+}
+.lum-tree-vis[data-vis="false"] {
+  opacity: 0.38;
+  text-decoration: line-through;
+}
+
+.lum-sidebar-foot {
+  padding: 8px 12px;
+  border-top: 1px solid var(--ui-line);
+  background: var(--ui-bar);
+  flex-shrink: 0;
+}
+.lum-reset-key {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  border-radius: 0;
+  padding: 0 2px;
+  min-height: 28px;
+}
+.lum-reset-key:hover {
+  border-bottom-color: var(--ui-line-strong);
+}
+
+/* 中央 3D 视口 */
+.lum-viewport-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ui-bg);
+  overflow: hidden;
+}
+.lum-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.lum-canvas:active {
+  cursor: grabbing;
+}
+
+.lum-hud {
+  position: absolute;
+  padding: 4px 10px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line-strong);
+  color: var(--ui-ink);
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+.lum-hud--tl { top: 10px; left: 10px; font-family: var(--ui-font-label); font-weight: 500; font-size: 11px; }
+.lum-hud--tr { top: 10px; right: 10px; color: var(--ui-cool); }
+.lum-hud--bl { bottom: 10px; left: 10px; font-family: var(--ui-font-label); font-size: 10px; color: var(--ui-muted); }
+
+.lum-exit-immersive {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line-strong);
+  padding: 0 10px;
+}
+
+/* 右侧标签页（使用标准 .ui-bank 档位组件） */
+.lum-tabs {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  background: var(--ui-bar);
+  flex-shrink: 0;
+}
+.lum-tabs button {
+  height: 36px;
+  font-family: var(--ui-font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.lum-tabs button[data-active="true"] {
+  color: var(--ui-accent);
+  box-shadow: inset 0 -1px 0 var(--ui-accent);
+}
+
+/* 右侧参数区（使用标准 .ui-drawer 抽屉 + .ui-field 字段行 + .ui-gauge 刻度滑杆） */
+.lum-inspector {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* 抽屉内文字输入框与颜色块（无圆角、纸底发丝下划线） */
+.lum-text-input {
+  width: 100%;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line-strong);
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: var(--ui-font-label);
+  font-size: 11px;
+  font-weight: 500;
+  outline: none;
+}
+.lum-text-input:focus {
+  border-bottom-color: var(--ui-accent);
+}
+
+.lum-color-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lum-color-input {
+  width: 28px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--ui-line-strong);
+  background: transparent;
+  cursor: pointer;
+}
+.lum-color-hex {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--ui-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 堆叠字段内的紧凑档位 */
+.lum-bank-inline {
+  margin-top: 2px;
+}
+.lum-bank-inline button {
+  font-family: var(--ui-font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  height: 26px;
+}
+.lum-bank-inline button[data-active="true"] {
+  color: var(--ui-accent);
+  box-shadow: inset 0 -1px 0 var(--ui-accent);
+}
+
+.lum-empty {
+  padding: 16px 14px;
+  font-family: var(--ui-font-body);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ui-muted);
+}
+
+.lum-danger-key {
+  margin-top: 8px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(154, 47, 47, 0.35);
+  border-radius: 0;
+  padding: 0 2px;
+}
+.lum-danger-key .ui-key__led {
+  border-color: #9a2f2f;
+}
+.lum-danger-key .ui-key__label {
+  color: #9a2f2f;
+}
+.lum-danger-key:hover {
+  border-bottom-color: #9a2f2f;
+}
+
+/* 底部状态账本（严格按 §5.4：等分格 + 发丝竖线 + 衬线 10px 标签 + 等宽 10px 读数） */
+.lum-ledge {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 1.6fr;
+  height: 34px;
+  background: var(--ui-bar);
+  border-top: 1px solid var(--ui-line);
+  user-select: none;
+}
+.lum-ledge__cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border-left: 1px solid var(--ui-line);
+  min-width: 0;
+}
+.lum-ledge__cell:first-child {
+  border-left: 0;
+}
+.lum-ledge__label {
+  font-family: var(--ui-font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ui-faint);
+  white-space: nowrap;
+}
+.lum-ledge__value {
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lum-ledge__cell--msg .lum-ledge__value {
+  font-family: var(--ui-font-label);
+  color: var(--ui-cool);
+}
+
+.ui-drawer[data-open="false"] .ui-drawer__body {
+  display: none;
+}
+
+.lum-gizmo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lum-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(25, 24, 20, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lum-modal-backdrop[hidden] {
+  display: none;
+}
+.lum-modal {
+  width: min(1040px, 94vw);
+  max-height: 92vh;
+  background: var(--ui-paper);
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lum-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--ui-bar);
+  border-bottom: 1px solid var(--ui-line);
+}
+.lum-modal__title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.lum-modal__title {
+  font-family: var(--ui-font-label);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ui-ink);
+}
+.lum-modal__meta {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--ui-faint);
+}
+.lum-modal__stage {
+  flex: 1 1 auto;
+  min-height: 240px;
+  background: #1B1A17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 14px;
+}
+.lum-modal__img {
+  max-width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.lum-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--ui-bar);
+  border-top: 1px solid var(--ui-line);
+  flex-wrap: wrap;
+}
+.lum-modal__controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+.lum-modal__ctrl-item {
+  width: 190px;
+}
+.lum-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
