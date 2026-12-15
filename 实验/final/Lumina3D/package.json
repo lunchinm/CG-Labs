@@ -6,9 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview",
-    "test:e2e": "node scripts/e2e.mjs",
-    "test:e2e:cold": "node scripts/e2e.mjs --cold"
+    "preview": "vite preview"
   },
   "devDependencies": {
     "typescript": "~5.7.0",

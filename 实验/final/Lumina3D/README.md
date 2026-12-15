@@ -1,6 +1,6 @@
 # Lumina 3D — 实时交互式 WebGL2 物理渲染与全局光照引擎
 
-《计算机图形学》期末大作业（可实时交互的 3D 场景渲染）独立交付工程。零第三方 3D 引擎依赖（无 Three.js、无 CDN 外链），基于原生 **WebGL2 (GLSL ES 3.00)** 与 **TypeScript** 从零实现，前端工作台严格遵循 `docs/design.md` 与 Lakeside Archive V2 纸墨美学规范。
+《计算机图形学》期末大作业（可实时交互的 3D 场景渲染）独立交付工程。零第三方 3D 引擎依赖（无 Three.js、无 CDN 外链），基于原生 **WebGL2 (GLSL ES 3.00)** 与 **TypeScript** 从零实现，前端工作台遵循 Lakeside Archive V2 纸墨美学规范。
 
 ## 核心特性
 
@@ -33,17 +33,8 @@ npm run build    # TypeScript 类型检查 + Vite 生产构建
 npm run preview  # 预览生产构建产物
 ```
 
-### 自动化冷启动端到端验证
-
-```bash
-node scripts/e2e.mjs --cold                # 默认调用真机 GPU
-E2E_SOFTWARE=1 node scripts/e2e.mjs --cold # 无 GPU 环境下启用 SwiftShader 验证
-```
-
-## 目录结构（提交物与工作产物分离）
+## 目录结构
 
 - `src/`：全部核心源码（`geometry/` 几何建模、`scene/` 场景图与预设、`engine/` SAH-BVH 与 WebGL2 引擎、`shaders/` GLSL 着色器、`ui/` 纸墨工作台样式与本地开源字体）
 - `public/`：静态资源（ESO 2K 真实银河全景贴图）
-- `dist/`：独立跨平台静态部署包（总 JS 体积约 101 KB）
-- `docs/`：UI 规范 `design.md` 与全部实机高清截图、架构图、场景图
-- `scripts/e2e.mjs`：零依赖冷启动端到端质量验证脚本
+- `dist/`：独立跨平台静态部署包（总 JS 体积约 178 KB）

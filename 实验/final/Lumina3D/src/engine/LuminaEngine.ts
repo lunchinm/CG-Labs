@@ -346,8 +346,6 @@ export class LuminaEngine {
       gl.deleteSync(this.pathWarmSync);
       this.pathWarmSync = null;
       this.pathWarmed = true;
-      const dt = Math.round(performance.now() - this.pathWarmStartedAt);
-      console.info(`[Lumina PT] pathtrace GPU warmup fence SIGNALED in ${dt} ms`);
     }
   }
 
@@ -683,7 +681,6 @@ export class LuminaEngine {
       batchCount: 0,
       startedAt: performance.now(),
     };
-    console.info(`[Lumina PT] startOffscreenPathTrace target=${targetSpp} alreadyReady=${alreadyReady} (pathWarmed=${this.pathWarmed}, atrousWarmed=${this.atrousWarmed})`);
     return this.getOffscreenPTState();
   }
 
@@ -749,9 +746,6 @@ export class LuminaEngine {
       gl.deleteSync(job.batchSync);
       job.batchSync = null;
       if (job.batchCount <= 3 || job.spp >= job.targetSpp) {
-        const dt = Math.round(performance.now() - job.batchStartedAt);
-        const elapsed = Math.round(performance.now() - job.startedAt);
-        console.info(`[Lumina PT] batch #${job.batchCount} GPU done in ${dt} ms (spp=${job.spp}/${job.targetSpp}, elapsed=${elapsed} ms)`);
       }
       if (job.spp >= job.targetSpp) {
         job.active = false;
