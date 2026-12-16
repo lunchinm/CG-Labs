@@ -18,7 +18,7 @@
 
 - 设计规范：`ui-system/design.md`，纸底墨字 + 旧金强调 + 衬线标题 + 页边注。
 - 组件与交互：`ui-system/system.js` 提供 store、命令注册表、面板构建、布局与浮层；视觉 token 与组件形态在 `ui-system/base.css` + `system.css`。
-- 设计图纸：每个界面一份 1:1 线稿——`设计线稿.html`（主界面）、`实验/1/设计线稿.html`、`实验/2/设计线稿.html`、`实验/3/设计线稿.html`。
+- 设计图纸：每个界面一份 1:1 线稿——`设计线稿.html`（主界面）、`实验/1/设计线稿.html`、`实验/2/设计线稿.html`、`实验/3/设计线稿.html`、`实验/final/设计线稿.html`（期末 · Lumina 3D）。
 - 字体全部本地打包（Spectral / IBM Plex Sans / Iosevka / Noto Serif SC / 霞鹜文楷），不引用 CDN。
 
 ## 项目结构
@@ -48,10 +48,13 @@
 │   │   ├── 2/                  # 实验二成品：3d-wandering.html / 3d-wandering.js / models-data.js / ui.js / page.css
 │   │   ├── 设计线稿.html
 │   │   └── HW2_todo/
-│   └── 3/
-│       ├── 3/                  # 实验三成品：Phongshading.html / Phongshading.js / shaders/ / skybox/ / tools/ / screenshots/
-│       ├── 设计线稿.html
-│       └── HW3_todo/
+│   ├── 3/
+│   │   ├── 3/                  # 实验三成品：Phongshading.html / Phongshading.js / shaders/ / skybox/ / tools/ / screenshots/
+│   │   ├── 设计线稿.html
+│   │   └── HW3_todo/
+│   └── final/                  # 期末大作业：Lumina 3D（WebGL2 光线追踪）
+│       ├── Lumina3D/           # 源码 src/ + 预构建 dist/ + 课程报告
+│       └── 设计线稿.html
 └── 课件/                        # 课程课件
 ```
 
