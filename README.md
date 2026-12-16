@@ -1,6 +1,6 @@
 # 计算机图形学实验作业
 
-四川大学 计算机图形学课程实验集合：三个实验各自独立运行，共用一套界面系统（`ui-system/`）与一套设计图纸。
+四川大学 计算机图形学课程实验集合：三个实验与期末大作业各自独立运行，共用一套界面系统（`ui-system/`）与一套设计图纸。
 
 ## 在线体验
 
@@ -11,6 +11,7 @@
 | 01 | 交互式图形程序（Canvas 2D · 事件与动画） | `实验/1/1/hw1.html` |
 | 02 | 三维场景建模与漫游（WebGL · MVP 变换与相机） | `实验/2/2/3d-wandering.html` |
 | 03 | 光栅化场景渲染着色（WebGL2 · 冯氏着色与阴影） | `实验/3/3/Phongshading.html` |
+| 04 | 期末大作业 · Lumina 3D（WebGL2 光线追踪） | `实验/final/Lumina3D/dist/index.html` |
 
 ## 界面与视觉
 
@@ -25,7 +26,7 @@
 
 ```
 计算机图形学/
-├── index.html                  # 站点入口：三次实验的索引页
+├── index.html                  # 站点入口：四次实验的索引页
 ├── 设计线稿.html                # 主界面图纸
 ├── tools/
 │   ├── shots-hw12.py           # 重出实验一 / 二的报告截图（Playwright）
@@ -76,4 +77,4 @@ node --check ui-system\system.js
 powershell -ExecutionPolicy Bypass -File ui-system\scripts\check.ps1
 ```
 
-`check.ps1` 覆盖 `ui-system/`、三个实验的页面与脚本、以及四张设计线稿，检查系统字体栈、渐变、毛玻璃、外阴影、胶囊圆角、`innerHTML`、`eval`、`setInterval`、`console.log` 与硬编码时长。
+`check.ps1` 覆盖 `ui-system/`、三个实验的页面与脚本、以及五张设计线稿，检查系统字体栈、渐变、毛玻璃、外阴影、胶囊圆角、`innerHTML`、`eval`、`setInterval`、`console.log` 与硬编码时长。

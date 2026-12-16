@@ -178,7 +178,7 @@ python -m http.server 8123
 - 地形背景在 0.75 倍分辨率 FBO 生成，默认视角、俯视、窄屏与五种调试视图均无空白或接缝。
 - DPR 2 下 drawingBuffer 为 CSS 尺寸的 2 倍，上限 2。
 - 面板收起、沉浸模式、顶栏/状态栏收起、刷新后布局恢复、命令索引、快捷键、按键提示均已验证。
-- `ui-system/scripts/check.ps1`：三个实验共 32 个文件通过；`node --check` 入口脚本通过。
+- `ui-system/scripts/check.ps1`：三个实验与期末共 33 个文件通过；`node --check` 入口脚本通过。
 - **视觉回归矩阵**（`tools/visual-guard.py`）：十个固定机位与参数组合（默认玻璃档 / 镜面档 / 反射关 / 雾关 / 低仰角 / 验收机位 / 环境反射 / 透明度 / 阴影 / 平行光）逐像素对比，改一项就能看出影响面。用法：
 
   ```powershell

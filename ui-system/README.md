@@ -11,7 +11,7 @@
 - `system.js` 已加入组件注册表、`UI.motion`（WAAPI / FLIP / reduced-motion）、ResizeObserver 测量与页面级销毁；时长统一从 CSS token 读取。
 - `preview.html` 的内联脚本已拆到 `preview.js`，页面层只保留命令、schema 与读数。
 - **四个界面已全部接入**：主界面索引（`index.html`）、实验一（`hw1.html`）、实验二（`3d-wandering.html`）、实验三（`Phongshading.html`）。实验一的参数面板由 `实验/1/1/ui.js` 通过 `UI.buildPanel` 构建，注册了一个自定义 `action` 行；实验二保留原有渲染脚本的 DOM 契约（沿用同 id 的原生滑杆、开关与数字框），外壳只负责抽屉、边轨与账本。
-- **四张设计线稿**已完成并验证：`设计线稿.html`（主界面）、`实验/1/设计线稿.html`、`实验/2/设计线稿.html`、`实验/3/设计线稿.html`。
+- **五张设计线稿**已完成并验证：`设计线稿.html`（主界面）、`实验/1/设计线稿.html`、`实验/2/设计线稿.html`、`实验/3/设计线稿.html`、`实验/final/设计线稿.html`（期末 · Lumina 3D）。
 
 ## 规范结构
 
@@ -161,4 +161,4 @@ git diff --check
 
 `check.ps1` 会检查系统字体栈、渐变、毛玻璃、外阴影、胶囊圆角、`innerHTML`、`eval`、`setInterval`、`console.log`、硬编码动画时长与本地字体缺失；发现即失败，命中项需人工确认。
 
-扫描范围：`ui-system/` 全部文件、三个实验的页面与脚本（实验目录深度 ≤3 的 HTML，以及 `实验/<1|2|3>` 下的 js/css），排除课程随附的 `Common/`、`candidates/`、`fonts/` 与 `HW*_todo/`。
+扫描范围：`ui-system/` 全部文件、三个实验与期末大作业的页面与脚本（实验目录深度 ≤3 的 HTML，以及 `实验/<1|2|3>` 下的 js/css；期末只扫 `实验/final` 深度 ≤3 的 HTML），排除课程随附的 `Common/`、`candidates/`、`fonts/` 与 `HW*_todo/`。
