@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumina 3D</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2380610f'/%3E%3Crect x='10' y='10' width='12' height='12' transform='rotate(45 16 16)' fill='%23faf8f2'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-PLI9qb9B.js"></script>
+  <script type="module" crossorigin src="./assets/index-DcM4vJMB.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BjdO1X8T.css">
 </head>
 <body>
@@ -59,9 +59,9 @@
           <span class="ui-key__led"></span>
           <span class="ui-key__label">透视</span>
         </button>
-        <button class="ui-key lum-top-key" id="btn-snapshot" data-active="true">
+        <button class="ui-key lum-top-key" id="btn-snapshot" data-active="false">
           <span class="ui-key__led"></span>
-          <span class="ui-key__label">路径追踪出图</span>
+          <span class="ui-key__label">实时光追</span>
         </button>
         <button class="ui-key lum-top-key" id="btn-immersive" data-active="false">
           <span class="ui-key__led"></span>
@@ -135,32 +135,5 @@
       </div>
     </footer>
 
-    <div class="lum-modal-backdrop" id="pt-modal" hidden>
-      <div class="lum-modal" role="dialog" aria-modal="true" aria-label="路径追踪成图预览">
-        <div class="lum-modal__head">
-          <div class="lum-modal__title-wrap">
-            <span class="lum-modal__title">路径追踪成图预览</span>
-            <span class="lum-modal__meta" id="pt-modal-meta">128 SPP</span>
-          </div>
-          <button class="ui-key lum-top-key" id="pt-modal-close">
-            <span class="ui-key__led"></span>
-            <span class="ui-key__label">关闭</span>
-          </button>
-        </div>
-        <div class="lum-modal__stage">
-          <img id="pt-preview-img" class="lum-modal__img" alt="路径追踪渲染成图" />
-        </div>
-        <div class="lum-modal__foot">
-          <div class="lum-modal__controls" id="pt-modal-controls"></div>
-          <div class="lum-modal__actions">
-            <button class="ui-key lum-top-key" id="pt-modal-save" data-active="true">
-              <span class="ui-key__led"></span>
-              <span class="ui-key__label">保存 PNG</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </body>
 </html>

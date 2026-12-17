@@ -1,6 +1,6 @@
 import './ui/system.css';
 import './ui/app.css';
-import { LuminaEngine, OffscreenPTState } from './engine/LuminaEngine';
+import { LuminaEngine } from './engine/LuminaEngine';
 import { AxisIndex, ViewportGizmo } from './ui/gizmo';
 import { PRESETS } from './scene/presets';
 import { CameraParams, LightParams, MaterialType, RenderParams, RenderStyle, SceneMode, SceneObject, TextureMode } from './scene/types';
@@ -17,9 +17,8 @@ declare global {
       setStyle: (s: RenderStyle) => void;
       addObject: (kind: GeometryKind) => void;
       focusObject: (id?: string) => void;
-      startExport: (spp?: number) => void;
-      setPreviewDenoise: (v: number) => void;
-      getStats: () => { mode: SceneMode; spp: number; tris: number; objects: number; projection: string };
+      setRayMode: (mode: 'whitted' | 'pathtrace') => void;
+      getStats: () => { mode: SceneMode; spp: number; tris: number; objects: number; projection: string; rayMode: 'whitted' | 'pathtrace' };
     };
   }
 }
@@ -30,19 +29,6 @@ class LuminaApp {
   private canvas = document.getElementById('gl-canvas') as HTMLCanvasElement;
   private gizmoCanvas = document.getElementById('gizmo-canvas') as HTMLCanvasElement;
   private gizmo!: ViewportGizmo;
-  private ptModalEl = document.getElementById('pt-modal')!;
-  private ptModalMetaEl = document.getElementById('pt-modal-meta')!;
-  private ptPreviewImgEl = document.getElementById('pt-preview-img') as HTMLImageElement;
-  private ptModalControlsEl = document.getElementById('pt-modal-controls')!;
-  private ptModalCloseBtn = document.getElementById('pt-modal-close') as HTMLButtonElement;
-  private ptModalSaveBtn = document.getElementById('pt-modal-save') as HTMLButtonElement;
-  private ptPreviewUrl = '';
-  private ptPreviewExp = 1.25;
-  private ptPreviewDenoise = 0.85;
-  private ptPreviewStyle: RenderStyle = 'realistic';
-  private ptPreviewSpp = 128;
-  private ptPreviewMode: SceneMode = 'gallery';
-  private ptPreviewIsSea = false;
   private treeEl = document.getElementById('scene-tree')!;
   private inspectorEl = document.getElementById('inspector-body')!;
   private countEl = document.getElementById('obj-count')!;
@@ -78,9 +64,6 @@ class LuminaApp {
   private triCount = 0;
   private addCounter = 0;
   private ready = false;
-  private hdExporting = false;
-  private hdTargetSpp = 128;
-  private resumeAnimAfterExport = false;
 
   constructor() {
     this.engine = new LuminaEngine(this.canvas);
@@ -113,109 +96,42 @@ class LuminaApp {
       },
       addObject: (kind) => this.addObject(kind),
       focusObject: (id) => this.focusObject(id ?? this.selectedId ?? undefined),
-      startExport: (spp = 128) => {
-        this.hdTargetSpp = spp;
-        this.hdExporting = true;
-        this.engine.startOffscreenPathTrace(spp);
-      },
-      setPreviewDenoise: (v) => {
-        this.ptPreviewDenoise = v;
-        this.refreshPreviewImage();
-      },
+      setRayMode: (m) => this.setRayMode(m),
       getStats: () => ({
         mode: this.mode,
         spp: this.ready ? this.engine.getSampleCount() : 0,
         tris: this.triCount,
         objects: this.objects.length,
         projection: this.camera?.projection || 'perspective',
+        rayMode: this.engine.getRenderMode(),
       }),
     };
   }
 
-  private cancelHdExport(returnToWhitted = true): void {
-    if (this.hdExporting) {
-      this.hdExporting = false;
-      this.engine.cancelOffscreenPathTrace();
-      const lbl = this.btnSnapshot.querySelector('.ui-key__label');
-      if (lbl) lbl.textContent = '路径追踪出图';
-      if (this.resumeAnimAfterExport) {
-        this.resumeAnimAfterExport = false;
-        this.setAnimation(true);
-      }
+  private setRayMode(mode: 'whitted' | 'pathtrace'): void {
+    if (mode === 'pathtrace' && this.mode === 'sea') {
+      this.setStatus('山与海使用独立水体着色器，不支持路径追踪模式');
+      return;
     }
-    if (returnToWhitted && this.engine.getRenderMode() !== 'whitted') {
-      this.engine.setRenderMode('whitted');
-    }
+    this.engine.setRenderMode(mode);
+    this.syncRayModeButton();
+    this.setStatus(
+      mode === 'pathtrace'
+        ? '路径追踪模式：渐进累积中，最高 256 SPP'
+        : '实时光追模式（Whitted · 8×AA）'
+    );
   }
 
-  private closePreviewModal(): void {
-    this.ptModalEl.hidden = true;
-    if (this.resumeAnimAfterExport) {
-      this.resumeAnimAfterExport = false;
-      this.setAnimation(true);
-    }
-  }
-
-  private refreshPreviewImage(): void {
-    if (this.ptPreviewIsSea) return;
-    const url = this.engine.renderOffscreenPreview(this.ptPreviewExp, this.ptPreviewDenoise, this.ptPreviewStyle);
-    if (url) {
-      this.ptPreviewUrl = url;
-      this.ptPreviewImgEl.src = url;
-    }
-  }
-
-  private openPreviewModal(st: OffscreenPTState, directUrl?: string): void {
-    this.ptPreviewSpp = st.spp;
-    this.ptPreviewMode = this.mode;
-    this.ptPreviewExp = this.renderParams.exposure;
-    this.ptPreviewDenoise = 0.85;
-    this.ptPreviewStyle = this.renderParams.style ?? 'realistic';
-    this.ptPreviewIsSea = Boolean(directUrl);
-    this.ptModalMetaEl.textContent = `${st.spp} SPP · ${st.width}×${st.height}`;
-
-    this.ptModalControlsEl.innerHTML = '';
-    if (!directUrl) {
-      const expWrap = document.createElement('div');
-      expWrap.className = 'lum-modal__ctrl-item';
-      expWrap.appendChild(
-        this.makeGauge('曝光', 0.4, 2.4, 0.02, this.ptPreviewExp, (v) => v.toFixed(2), (v) => {
-          this.ptPreviewExp = v;
-          this.refreshPreviewImage();
-        }, this.renderParams.exposure)
-      );
-      const dnWrap = document.createElement('div');
-      dnWrap.className = 'lum-modal__ctrl-item';
-      dnWrap.appendChild(
-        this.makeGauge('降噪强度', 0.0, 1.0, 0.02, this.ptPreviewDenoise, (v) => `${Math.round(v * 100)}%`, (v) => {
-          this.ptPreviewDenoise = v;
-          this.refreshPreviewImage();
-        }, 0.85)
-      );
-      const stWrap = document.createElement('div');
-      stWrap.appendChild(
-        this.makeBankField<RenderStyle>(
-          '风格',
-          [['realistic', '写实'], ['pixel', '像素'], ['toon', '卡通'], ['oil', '油画'], ['ink', '水墨']],
-          this.ptPreviewStyle,
-          (val) => {
-            this.ptPreviewStyle = val;
-            this.refreshPreviewImage();
-          }
-        )
-      );
-      this.ptModalControlsEl.append(expWrap, dnWrap, stWrap);
-      this.refreshPreviewImage();
-    } else {
-      this.ptPreviewUrl = directUrl;
-      this.ptPreviewImgEl.src = directUrl;
-    }
-    this.ptModalEl.hidden = false;
-    this.setStatus(`路径追踪成图已就绪（${st.spp} SPP），可微调曝光与降噪后保存`);
+  private syncRayModeButton(): void {
+    const pt = this.engine.getRenderMode() === 'pathtrace';
+    const lbl = this.btnSnapshot.querySelector('.ui-key__label');
+    if (lbl) lbl.textContent = pt ? '路径追踪' : '实时光追';
+    this.btnSnapshot.dataset.active = pt ? 'true' : 'false';
   }
 
   private loadPreset(id: SceneMode): void {
-    this.cancelHdExport(true);
+    this.engine.setRenderMode('whitted');
+    this.syncRayModeButton();
     const preset = PRESETS[id];
     if (!preset) return;
     this.mode = id;
@@ -404,48 +320,15 @@ class LuminaApp {
     document.addEventListener('click', () => { this.addMenu.hidden = true; });
 
     this.btnAnim.addEventListener('click', () => {
-      this.resumeAnimAfterExport = false;
       this.setAnimation(!this.animating);
     });
     this.btnProj.addEventListener('click', () => {
       this.setProjection(this.camera.projection === 'perspective' ? 'orthographic' : 'perspective');
     });
 
-    this.ptModalCloseBtn.addEventListener('click', () => this.closePreviewModal());
-    this.ptModalEl.addEventListener('click', (e) => {
-      if (e.target === this.ptModalEl) this.closePreviewModal();
-    });
-    this.ptModalSaveBtn.addEventListener('click', () => {
-      if (!this.ptPreviewUrl) return;
-      const a = document.createElement('a');
-      a.href = this.ptPreviewUrl;
-      a.download = `Lumina3D_${this.ptPreviewMode}_${this.ptPreviewSpp}spp_pathtrace.png`;
-      a.click();
-      this.setStatus(`已保存 ${this.ptPreviewSpp} SPP 路径追踪 PNG`);
-    });
-
     this.btnSnapshot.addEventListener('click', () => {
-      if (this.hdExporting) {
-        this.cancelHdExport(true);
-        this.setStatus('已取消后台出图');
-        return;
-      }
-      if (this.mode === 'sea') {
-        const url = this.engine.exportPNG();
-        this.openPreviewModal({
-          active: false, compiling: false, done: true,
-          spp: this.engine.getSampleCount(), targetSpp: 16,
-          width: this.canvas.width, height: this.canvas.height,
-        }, url);
-        return;
-      }
-      this.resumeAnimAfterExport = this.animating;
-      if (this.animating) this.setAnimation(false);
-      this.hdExporting = true;
-      const st = this.engine.startOffscreenPathTrace(this.hdTargetSpp);
-      const lbl = this.btnSnapshot.querySelector('.ui-key__label');
-      if (lbl) lbl.textContent = st.compiling ? '编译路径追踪…' : `取消 0/${this.hdTargetSpp}`;
-      this.setStatus('已在后台启动路径追踪出图，主视口保持实时光追');
+      const next = this.engine.getRenderMode() === 'pathtrace' ? 'whitted' : 'pathtrace';
+      this.setRayMode(next);
     });
 
     this.btnImmersive.addEventListener('click', () => this.setImmersive(true));
@@ -469,8 +352,7 @@ class LuminaApp {
         const isImm = this.shellEl.dataset.immersive === 'true';
         this.setImmersive(!isImm);
       } else if (e.key === 'Escape') {
-        if (!this.ptModalEl.hidden) this.closePreviewModal();
-        else this.setImmersive(false);
+        this.setImmersive(false);
       }
     });
 
@@ -725,28 +607,15 @@ class LuminaApp {
       ctx2?.clearRect(0, 0, this.gizmoCanvas.width, this.gizmoCanvas.height);
     }
 
-    // 后台离屏路径追踪出图（主视口始终保持 8×AA 实时光追，无突变）
-    if (this.hdExporting && this.mode !== 'sea') {
-      const st = this.engine.stepOffscreenPathTrace(2);
-      const lbl = this.btnSnapshot.querySelector('.ui-key__label');
-      if (st.compiling) {
-        if (lbl) lbl.textContent = '编译路径追踪…';
-      } else if (st.active) {
-        if (lbl) lbl.textContent = `取消 ${Math.min(st.spp, st.targetSpp)}/${st.targetSpp}`;
-        this.setStatus(`后台路径追踪出图中（${st.spp}/${st.targetSpp}）…`);
-      } else if (st.done) {
-        this.hdExporting = false;
-        if (lbl) lbl.textContent = '路径追踪出图';
-        this.openPreviewModal(st);
-      }
-    }
-
     const spp = this.engine.getSampleCount();
+    const isPT = this.engine.getRenderMode() === 'pathtrace' && this.mode !== 'sea';
     const modeTag = this.engine.isUsingRasterPreview()
       ? '快速预览 · 编译光追中'
-      : (this.mode === 'sea' ? `${spp} SPP` : (this.animating ? '实时光追 · 动画' : `实时光追 · ${spp}×AA`));
+      : (this.mode === 'sea'
+        ? `${spp} SPP`
+        : (isPT ? `路径追踪 · ${spp} SPP` : (this.animating ? '实时光追 · 动画' : `实时光追 · ${spp}×AA`)));
     this.hudStatsEl.textContent = `${modeTag} · ${this.currentFps || '--'} FPS`;
-    this.stSppEl.textContent = this.mode === 'sea' ? `${spp} SPP` : `${spp}×AA`;
+    this.stSppEl.textContent = (this.mode === 'sea' || isPT) ? `${spp} SPP` : `${spp}×AA`;
     this.stFpsEl.textContent = `${this.currentFps || '--'} FPS`;
 
     requestAnimationFrame(this.tick);
