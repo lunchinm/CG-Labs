@@ -57,9 +57,9 @@
           <span class="ui-key__led"></span>
           <span class="ui-key__label">透视</span>
         </button>
-        <button class="ui-key lum-top-key" id="btn-snapshot" data-active="false">
+        <button class="ui-key lum-top-key" id="btn-snapshot" data-active="true">
           <span class="ui-key__led"></span>
-          <span class="ui-key__label">实时光追</span>
+          <span class="ui-key__label">路径追踪出图</span>
         </button>
         <button class="ui-key lum-top-key" id="btn-immersive" data-active="false">
           <span class="ui-key__led"></span>
@@ -133,6 +133,33 @@
       </div>
     </footer>
 
+    <div class="lum-modal-backdrop" id="pt-modal" hidden>
+      <div class="lum-modal" role="dialog" aria-modal="true" aria-label="路径追踪成图预览">
+        <div class="lum-modal__head">
+          <div class="lum-modal__title-wrap">
+            <span class="lum-modal__title">路径追踪成图预览</span>
+            <span class="lum-modal__meta" id="pt-modal-meta">128 SPP</span>
+          </div>
+          <button class="ui-key lum-top-key" id="pt-modal-close">
+            <span class="ui-key__led"></span>
+            <span class="ui-key__label">关闭</span>
+          </button>
+        </div>
+        <div class="lum-modal__stage">
+          <img id="pt-preview-img" class="lum-modal__img" alt="路径追踪渲染成图" />
+        </div>
+        <div class="lum-modal__foot">
+          <div class="lum-modal__controls" id="pt-modal-controls"></div>
+          <div class="lum-modal__actions">
+            <button class="ui-key lum-top-key" id="pt-modal-save" data-active="true">
+              <span class="ui-key__led"></span>
+              <span class="ui-key__label">保存 PNG</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
